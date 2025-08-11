@@ -1,0 +1,45 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .box {
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <p>Click the box below</p>
+        <div class="box" v-on:click="writeText">
+           {{ text || "Click me!" }}
+        </div>
+    </div>
+
+
+
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    text: ""
+                }
+            },
+            methods: {
+                writeText() {
+                    this.text = "Hallo, method return"
+                }
+            }
+        })
+
+        app.mount('#app')
+    </script>
+
+</body>
+</html>
